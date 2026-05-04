@@ -1,0 +1,205 @@
+---
+title: "Ejecutivo de Negocio: clients, contracts, payments"
+description: "Manage fund managers (aportantes), clients, TCOL volumes, TPROD contracts, and client payment tracking from a single business executive module."
+---
+
+The Ejecutivo de Negocio module is your primary workspace for managing the full lifecycle of financial operations. From here you register fund managers (aportantes) and clients, create and monitor volumes (TCOL funds), track client contract payments, and access business reports — all in one place.
+
+<Note>
+  Access to this module requires the `negocio` or `admin` role. The sub-sections visible in the navigation dropdown depend on the individual sub-permissions assigned to your account. Items you do not have permission for will not appear in the menu.
+</Note>
+
+## Navigation
+
+The module displays a top navigation bar with a **Home** link and a **Negocio** dropdown. Click the **Negocio** dropdown to reveal the sub-sections you have access to. Selecting a sub-section replaces the main content area with the corresponding view.
+
+---
+
+## Home dashboard
+
+The Home view loads automatically when you enter the module. It displays a real-time summary of your portfolio:
+
+- **Total fund managers** — count of aportantes with active/inactive breakdown
+- **Total clients** — count of clients with active/inactive breakdown
+- **Total contracts** — count of volumes with active and pending breakdowns
+- **Total amount** — aggregate contract value and amount lent
+
+Below the summary cards, you can see bar charts breaking down fund managers and clients by type (Corporate vs. Natural Person), a contract status distribution chart, a financial summary, and a recent-activity feed showing the five most recently created contracts.
+
+Click **Actualizar** to refresh all dashboard data.
+
+---
+
+## Sub-sections
+
+<AccordionGroup>
+  <Accordion title="Ver Fondos — View fund managers" icon="users">
+    **Required permission:** `ver_aportantes`
+
+    Displays a paginated table of all aportantes registered in the system.
+
+    **Table columns:** Name, Email, ID/RIF, Type (Corporate / Natural Person), Referral, Status, Registration Date, Actions.
+
+    **Filters:** Search by name, email, or ID/RIF; filter by type or status.
+
+    **Actions available per row:**
+    - **Edit** — opens a modal to update the aportante's information.
+    - **Ver Contratos** — opens a modal listing all TCOL contracts linked to this fund manager.
+    - **Ver Pagos** — if the aportante has a single contract, opens the payment modal directly; if multiple contracts exist, a selection modal appears first.
+
+    Click **Refrescar** to reload the list and clear all filters.
+  </Accordion>
+
+  <Accordion title="Crear Resp. Fondos — Create a fund manager" icon="user-plus">
+    **Required permission:** `crear_aportante`
+
+    Use this form to register a new fund manager (responsable de fondos).
+
+    **Required fields:**
+    - First name and last name
+    - ID/RIF (format: `V-12345678-9`)
+    - Email
+    - Phone (format: `0414-1234567`)
+    - Type: Corporate or Natural Person
+
+    **Optional fields:**
+    - Referral name
+    - Registration date (cannot be a future date)
+
+    After a successful submission, a confirmation modal displays the newly created record. The form clears automatically so you can register another aportante.
+  </Accordion>
+
+  <Accordion title="Ver Clientes — View clients" icon="identification">
+    **Required permission:** `ver_clientes`
+
+    Displays a paginated table of all credit clients.
+
+    **Table columns:** Name, ID/RIF, Credit limit, Available balance, Amount lent, Status, Actions.
+
+    **Filters:** Search by name, email, or ID/RIF; filter by type, status, or bank.
+
+    **Actions available per row:**
+    - **Info** — full client detail modal.
+    - **Generate Contract PDF** — generates a binding PDF contract (when no contract exists yet).
+    - **Upload Contract PDF** — uploads a signed contract file (when contract is in *pending* status).
+    - **Download Contract PDF** — download the active contract in English or Spanish.
+    - **CIS link** — generates a time-limited credit application link (valid 72 hours) that you can copy and send to the client.
+    - **Download CIS** — lists all credit application forms (CIS) for the client; choose language (English / Español) before downloading the PDF.
+    - **Edit** — opens an edit modal for the client's core data.
+    - **Ver Contratos** — opens the client's TPROD contract list (active clients only).
+    - **Solicitar TPROD** — initiates a new TPROD (client payment contract) for an active client.
+
+    Click **Refrescar** to reset all filters and reload.
+  </Accordion>
+
+  <Accordion title="Crear Cliente — Create a client" icon="user-plus">
+    **Required permission:** `crear_cliente`
+
+    Use this form to register a new credit client.
+
+    **Required fields:**
+    - First name and last name
+    - ID/RIF (format: `V-12345678-9`)
+    - Email
+    - Phone (format: `0414-1234567`)
+    - Credit limit (numeric, greater than 0)
+    - Type: Corporate or Natural Person
+
+    **Optional fields:**
+    - Referral name
+    - Registration date (cannot be a future date)
+
+    After a successful submission, a confirmation modal displays the newly created record and the form clears automatically.
+  </Accordion>
+
+  <Accordion title="Ver Volumenes — View volumes (TCOL)" icon="document-text">
+    **Required permission:** `ver_contratos`
+
+    Displays a paginated table of all TCOL volumes (fund contracts).
+
+    **Table columns:** Responsible party, Amount, Currency, Term, Start date, End date, Collateral files, Status, Aportante, Actions.
+
+    **Filters:** Search by responsible name or amount; filter by currency (VES / USD) or status (pending, active, finalized, cancelled).
+
+    **Actions available for active contracts:**
+    - **Edit** — opens a modal to modify contract details.
+    - **Ver Pagos** — opens the payments panel for that contract.
+
+    Use **Nuevo Contrato** to create a new TCOL volume. After creation, the payment schedule modal opens automatically.
+
+    Click **Refrescar** to reload the list and reset filters.
+  </Accordion>
+
+  <Accordion title="Contratos de Clientes — Client contract payments" icon="currency-dollar">
+    **Required permission:** `crear_pagos_cliente`
+
+    Displays a paginated table of all TPROD client contracts and their payment status.
+
+    **Table columns:** Client, Total amount, Amount lent, Commission, Currency, Term, Bank, Status, Responsible party, Actions.
+
+    **Filters (collapsible panel):** Client name, ID/RIF, amount, bank, responsible party, currency, status.
+
+    **Status values:** pending, accepted, rejected, returned, finalized, cancelled.
+
+    **Actions per contract:**
+    - **Info** — contract detail modal.
+    - **Generate / Upload / Download Contract PDF** — follows the same PDF lifecycle as in Ver Clientes.
+    - **Ver Pagos** — opens the payment registration modal for accepted contracts.
+    - **Pagar Todo** — bulk-pays all contracts sharing the same client and currency (shown when two or more contracts qualify).
+    - **Cancel** — cancels a contract whose PDF is in *pending* status.
+
+    Use **Nuevo Contrato** to create a new client contract directly from this view.
+  </Accordion>
+
+  <Accordion title="Pagos de Clientes por Responsable — Payments by fund manager" icon="chart-bar">
+    **Required permission:** `pagos_cliente_responsable`
+
+    Provides a grouped report of TPROD payments aggregated by responsible party and bank.
+
+    **Filters (required):**
+    - Date range (Fecha Desde / Fecha Hasta)
+    - Bank (select from active banks)
+
+    Click **Buscar** to load the report. The table shows:
+
+    | Column | Description |
+    |---|---|
+    | Responsible | Fund manager name |
+    | Currency | VES or USD |
+    | Total TPROD | Number of contracts |
+    | Suma Monto Total (VES) | Aggregate total amount |
+    | Suma Monto Prestado (VES) | Aggregate amount lent |
+    | Suma Comisión (VES) | Aggregate commission |
+    | Suma Costo Banco (VES) | Aggregate bank cost |
+    | Bank | Bank name |
+
+    **Actions per row:**
+    - **Info** — detailed breakdown (USD/VES and individual contracts).
+    - **Pagar TPRODs** — bulk payment modal for all TPRODs of that responsible party at the selected bank.
+  </Accordion>
+
+  <Accordion title="Reportes — Business reports" icon="chart-bar">
+    **Required permission:** `ver_reportes`
+
+    The Reportes section provides a real-time business intelligence dashboard loaded automatically for today's date.
+
+    **Summary cards:**
+    - Total available balance across banks
+    - Total lent amount across banks
+    - Number of TPRODs today
+    - Bank cost today
+    - Average ticket today
+
+    **Charts and rankings:**
+    - **Ranking Ejecutivos (Hoy)** — top 3 fund managers by amount lent today.
+    - **Ranking Bancos** — top 3 banks by lent amount.
+
+    **VES report table — Resumen por Banco:**
+    Shows available and lent amounts per bank and company. You can filter by bank name and export the data to Excel.
+
+    **TPROD por Responsable y Banco (Hoy):**
+    Tabular breakdown of today's TPROD activity grouped by responsible party and bank. Export to Excel is available.
+
+    Click **Refrescar** to reload all report data.
+  </Accordion>
+</AccordionGroup>

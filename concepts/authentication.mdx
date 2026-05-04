@@ -1,0 +1,64 @@
+---
+title: "Sign in to Marbes and manage your session"
+description: "Learn how to sign in to Marbes, keep your session active across visits, and what happens when your session expires or you log out."
+---
+
+Marbes uses an email and password sign-in flow to verify your identity. Once you sign in, your session persists across page refreshes and browser restarts — the app automatically picks up where you left off. If your session expires or you log out, Marbes clears your credentials and redirects you to the home page.
+
+## Signing in
+
+<Steps>
+  <Step title="Open the sign-in dialog">
+    Navigate to the Marbes home page. The sign-in dialog opens automatically if you are not already authenticated.
+  </Step>
+  <Step title="Enter your email">
+    Type your full Marbes email address. Accounts use the `@marbes.com` domain — for example, `juan.garcia@marbes.com`.
+  </Step>
+  <Step title="Enter your password">
+    Type your password. Use the eye icon on the right side of the field to toggle password visibility.
+  </Step>
+  <Step title="Optionally check Remember Me">
+    Check the **Remember Me** checkbox if you want your email address pre-filled the next time you open the sign-in dialog on this device.
+  </Step>
+  <Step title="Click Sign In">
+    Click the **Sign In** button. If your credentials are valid, you are redirected to your last visited page or to the dashboard home.
+  </Step>
+</Steps>
+
+<Note>
+  **Remember Me** only saves your email address — not your password. Your password is never stored in the browser. On your next visit, the email field is pre-filled and the **Remember Me** checkbox is automatically checked.
+</Note>
+
+## Email domain convention
+
+All Marbes accounts use the `@marbes.com` domain. When the sign-in dialog opens, the email field starts with `@marbes.com` as a prompt. Enter your full address in the format `yourname@marbes.com`.
+
+## Session persistence
+
+After you sign in, Marbes stores your session in your browser's local storage. This means:
+
+- Your session survives page refreshes and closing and reopening the browser tab.
+- You do not need to sign in again each time you visit, as long as your session is still valid.
+- The app also remembers the last page you visited, so you are taken straight back to where you were working.
+
+## Returning to your last visited page
+
+Each time you navigate within Marbes, the app saves your current route. When you return to the app while already signed in, you are redirected automatically to that saved route rather than always starting at the dashboard home.
+
+## Session expiry
+
+<Warning>
+  If the server returns a **401 Unauthorized** response at any point during your session, Marbes automatically logs you out and redirects you to the home page. Any unsaved work may be lost. Sign back in to continue.
+</Warning>
+
+Session expiry can happen when your authentication token is no longer valid — for example, after a long period of inactivity or a server-side session reset. When this occurs, Marbes clears your stored credentials immediately and you must sign in again.
+
+## Logging out
+
+To log out, use the sign-out option available in the dashboard. Logging out:
+
+- Removes all of your session data from the browser.
+- Clears the saved last-visited route.
+- Redirects you to the home page.
+
+If you checked **Remember Me** when signing in, your email address remains saved so the field is pre-filled on your next visit.

@@ -1,0 +1,53 @@
+---
+title: "What is Marbes? Platform overview and modules"
+description: "Marbes is a multi-module financial management platform for contracts, payments, collections, accounting, inventory, HR, and reporting in one dashboard."
+---
+
+Marbes is a web-based financial management platform built for organizations that need to manage client contracts, collections, accounting, sales, inventory, human resources, and reporting from a single interface. The frontend is a React 19 + Vite single-page application that communicates with a REST backend over a configurable API URL. Access to each module is controlled by role-based permissions, so every user sees only the sections relevant to their work.
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Sign in and navigate Marbes for the first time.
+  </Card>
+  <Card title="Negocio module" icon="building" href="/modules/negocio">
+    Manage client contracts and business operations.
+  </Card>
+  <Card title="Roles and permissions" icon="lock" href="/concepts/roles-permissions">
+    Understand how role-based access controls module visibility.
+  </Card>
+  <Card title="Deploy Marbes" icon="server" href="/deployment">
+    Run Marbes in development or production with Docker.
+  </Card>
+</CardGroup>
+
+## Key modules
+
+Marbes is organized into dedicated modules, each covering a distinct area of financial operations:
+
+| Module | Description |
+|---|---|
+| **Negocio** | Manage client contracts, credit applications, and business executive workflows. |
+| **Administración** | Platform administration, user management, and general configuration. |
+| **Cobranza** | View outstanding collections and process incoming payments. |
+| **Contabilidad** | Track accounting entries and financial records. |
+| **Ventas** | Create sales orders, search existing sales, and generate sales reports. |
+| **Inventario** | Manage product and asset inventory. |
+| **RRHH** | Handle human resources and personnel records. |
+| **Reportes** | Generate and export cross-module financial reports. |
+
+## Role-based access control
+
+Each module requires one or more roles to be assigned to a user account. The sidebar renders only the modules your roles permit. The `admin` role grants access to all modules. A user without any module role will see only the shared dashboard pages (home, profile, notifications).
+
+<Note>
+User accounts and role assignments are managed through the **RRHH** module. Contact your platform administrator to request access to additional modules.
+</Note>
+
+## Technical overview
+
+- **Frontend**: React 19, Vite 6, React Router 7, Material Tailwind, Tailwind CSS 3
+- **Charts**: ApexCharts via react-apexcharts
+- **Export**: xlsx for spreadsheet downloads
+- **Backend**: REST API at the URL configured by `VITE_API_URL` at build time
+- **Authentication**: JWT token stored in localStorage; last-visited route is restored on login
+- **Public route**: `/formulario-solicitud/:token` — a public credit application form accessible without authentication

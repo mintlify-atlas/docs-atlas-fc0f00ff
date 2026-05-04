@@ -1,0 +1,49 @@
+---
+title: "Roles and permissions: how access control works"
+description: "Understand how role-based access control determines which modules you can open and which actions are available to you within each module."
+---
+
+Marbes uses a two-layer permission model to control what each user can see and do. The first layer assigns you one or more module-level roles, which determine which sections appear in your sidebar. The second layer consists of sub-permissions within each module, which control the specific views and actions you can access inside that section. An administrator configures both layers through the RRHH module.
+
+## Layer 1 — Module roles
+
+Your module roles determine which top-level sections are visible to you in the sidebar. Each role grants access to one module. You may hold more than one role at the same time.
+
+| Role | Module accessed |
+|---|---|
+| `admin` | All modules and all actions (no restrictions) |
+| `negocio` | Ejecutivo de Negocio |
+| `administracion` | Administración |
+| `contabilidad` | Contabilidad |
+| `reportes` | Reportes |
+| `ventas` | Ventas |
+| `cobranza` | Cobranza |
+| `rrhh` | Recursos Humanos |
+| `inventario` | Inventario |
+
+<Note>
+  Users with the `admin` role bypass all permission checks and have full access to every module and every action within Marbes.
+</Note>
+
+## Layer 2 — Sub-permissions
+
+Within each module, sub-permissions control which views, tabs, and actions are available to you. Even if you have a module role, you will only see the parts of that module that your sub-permissions allow.
+
+The table below shows example sub-permissions for the main modules:
+
+| Module | Example sub-permissions |
+|---|---|
+| Negocio | `ver_aportantes`, `crear_aportante`, `ver_clientes`, `crear_cliente`, `ver_contratos`, `crear_pagos_cliente`, `pagos_cliente_responsable`, `ver_reportes` |
+| Administración | `ver_contratos_adminis`, `ver_pagos_a_cliente`, `ver_pagos_de_cliente`, `culm_contrato`, `ver_clientes_adminis`, `ver_reportes`, `configuracion` |
+| RRHH | `ver_empleados`, `crear_empleado`, `ver_reportes` |
+| Reportes | `reporte_general_banco`, `reporte_total_boveda`, `reporte_tcol_tprod_agregado`, `reporte_tcol_tprod_detalle` |
+
+Sub-permissions follow a consistent naming pattern. Permissions prefixed with `ver_` grant read-only access to a view, while permissions prefixed with `crear_` or similar action words grant the ability to perform that action.
+
+## How permissions are assigned
+
+Module roles and sub-permissions are configured through the **RRHH** module by a user who has the `admin` role or appropriate RRHH access. You cannot change your own permissions — only an administrator can update them on your behalf.
+
+<Tip>
+  If you expect to see a module or action in Marbes but it does not appear, contact your administrator. They can check your assigned roles and sub-permissions in the RRHH module and update them as needed.
+</Tip>

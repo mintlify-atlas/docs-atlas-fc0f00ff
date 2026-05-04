@@ -1,133 +1,69 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
-icon: 'star'
+title: "Marbes: manage contracts, payments, and finance"
+description: "Marbes is an all-in-one platform for managing contracts, payments, collections, accounting, HR, and reporting across your organization."
 ---
 
-## Setting up
+Marbes is a comprehensive financial management platform designed for organizations that need to track client contracts, process payments, manage collections, and generate detailed financial reports — all from a single, role-based dashboard.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Set up and log in to Marbes in minutes. Learn how to navigate the dashboard and access your modules.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Modules Overview" icon="grid-2" href="/modules/negocio">
+    Explore the Negocio, Administración, Cobranza, Contabilidad, Ventas, Inventario, RRHH, and Reportes modules.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Roles & Permissions" icon="shield-halved" href="/concepts/roles-permissions">
+    Understand how role-based access control works and how sub-permissions control visibility within each module.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Authentication" icon="key" href="/concepts/authentication">
+    Learn how Marbes authenticates users with JWT tokens and how sessions are managed.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## Platform modules
 
-Everything you need to create world-class documentation.
+Marbes is organized into specialized modules, each designed for a specific area of your business. Access to each module is controlled by roles assigned to your user account.
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
+<CardGroup cols={2}>
+  <Card title="Ejecutivo de Negocio" icon="handshake" href="/modules/negocio">
+    Manage clients, fund managers (aportantes), contracts, and client payments.
   </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
+  <Card title="Administración" icon="building-columns" href="/modules/administracion">
+    Validate funds, manage bank accounts, configure BCV rates, and review bank movement reports.
   </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
+  <Card title="Cobranza" icon="money-bill-transfer" href="/modules/cobranza">
+    Process collections, generate bank files, and perform payment reconciliation.
   </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
+  <Card title="Contabilidad" icon="book-open" href="/modules/contabilidad">
+    Record accounting entries, manage bank movements, and generate financial reports.
   </Card>
-</Columns>
+  <Card title="Ventas" icon="chart-line" href="/modules/ventas">
+    Create and track sales, manage clients and affiliates, and generate invoices.
+  </Card>
+  <Card title="Inventario" icon="boxes-stacked" href="/modules/inventario">
+    Track inventory with individual entry or bulk XLSX upload.
+  </Card>
+  <Card title="Recursos Humanos" icon="users" href="/modules/rrhh">
+    Manage employees, assign roles, and configure permissions across the organization.
+  </Card>
+  <Card title="Reportes" icon="chart-bar" href="/modules/reportes">
+    Generate bank-level reports, vault totals, and detailed TCOL/TPROD breakdowns.
+  </Card>
+</CardGroup>
 
-## Make your content agent ready
+## Get started
 
-Make your docs work for humans and AI agents alike.
-
-<Columns cols={2}>
-  <Card
-    title="Prompt component"
-    icon="robot"
-    href="/agent-ready/prompt"
-  >
-    Embed shareable AI prompts readers can copy or open in Cursor.
-  </Card>
-  <Card
-    title="Visibility"
-    icon="eye"
-    href="/agent-ready/visibility"
-  >
-    Show different content to humans and agents reading your docs.
-  </Card>
-  <Card
-    title="Contextual menu"
-    icon="bolt"
-    href="/agent-ready/contextual"
-  >
-    Give readers one-click access to Claude, ChatGPT, Cursor, and more.
-  </Card>
-  <Card
-    title="AI coding tools"
-    icon="wand-magic-sparkles"
-    href="/ai-tools/claude-code"
-  >
-    Set up Claude Code, Cursor, or Windsurf with Mintlify's skill.
-  </Card>
-</Columns>
-
-## Need inspiration?
-
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<Steps>
+  <Step title="Log in to Marbes">
+    Navigate to your Marbes instance and sign in with your organizational email and password. Your administrator will provide your credentials.
+  </Step>
+  <Step title="Explore your modules">
+    Based on your assigned role, you'll see the modules you have access to in the left sidebar. Click any module to open it.
+  </Step>
+  <Step title="Use sub-module navigation">
+    Within each module, use the top navigation bar to switch between views — for example, switching between "Ver Clientes" and "Crear Cliente" inside the Negocio module.
+  </Step>
+  <Step title="Generate reports">
+    Use the Reportes module to pull financial summaries, bank reports, and contract breakdowns at any time.
+  </Step>
+</Steps>

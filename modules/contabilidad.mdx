@@ -1,0 +1,120 @@
+---
+title: "Contabilidad: accounting and bank records"
+description: "Load bank account statements, upload daily bank movements, generate consolidated movement files, reconcile transactions, and query bank balance reports."
+---
+
+The Contabilidad module centralizes all accounting and bank record operations. You load bank account statements for automated entry generation, upload daily bank movement files, produce consolidated bank movement totals, run reconciliation, and query bank balance reports across any date range.
+
+<Note>
+  Access to this module requires the `contabilidad` or `admin` role. Individual sub-sections are controlled by the sub-permissions `carga_movimiento_banco`, `genera_movimiento_banco`, and `ver_reportes`.
+</Note>
+
+## Navigation
+
+The module displays a top navigation bar with a **Home** link and a dropdown menu for the accounting sub-sections. Click the dropdown to access the available views based on your permissions.
+
+---
+
+## Typical accounting workflow
+
+<Steps>
+  <Step title="Upload bank account statements (Carga — Estados de Cuenta)">
+    Upload Excel or CSV account statement files for each bank. Select the bank and provide a reference number, then confirm. The system processes the statements and downloads a formatted output file.
+  </Step>
+  <Step title="Upload daily bank movements (Carga Movimiento de Banco)">
+    Upload the daily movement file exported from the bank. Select the bank, optionally set an opening balance, and confirm. You can monitor which banks were loaded yesterday and today from the summary cards.
+  </Step>
+  <Step title="Generate consolidated movements (Genera Movimientos Total)">
+    Select the exchange rate and confirm to generate a consolidated bank movement file that aggregates all loaded data for the period.
+  </Step>
+  <Step title="Query balance reports (Reportes)">
+    Select a date range and query bank balances (Debe, Haber, Saldo) across all banks for that period.
+  </Step>
+</Steps>
+
+---
+
+## Sub-sections
+
+### Home
+
+The Home view provides a lookup tool to search client information by POS serial or SIM card number. Enter a search term and click **Buscar** to retrieve client, representative, bank affiliation, contract, charge, and service details.
+
+---
+
+### Carga — Account statements upload
+
+Use this form to upload bank account statement files for accounting entry processing.
+
+**Steps:**
+
+1. **Enter reference number** — type a numeric reference in the **Número** field. Only digits are accepted.
+2. **Select bank** — choose the bank whose statements you are uploading from the **Banco** dropdown.
+3. **Drop or select files** — drag Excel (`.xlsx`, `.xls`) or CSV (`.csv`) files into the upload zone, or click to open a file picker. Multiple files are accepted.
+   - Each file is validated after selection. A progress bar tracks the read operation.
+   - Use **Quitar** to remove a file before confirming.
+4. **Confirm** — the **Confirmar** button activates only when a reference number, bank, and at least one valid file are provided. Click to upload and process.
+
+On success, the system downloads a formatted Excel output file to your browser automatically. If the server returns validation errors, an error modal opens with the details and an option to download the error list as Excel.
+
+<Warning>
+  Accepted file formats: `.xlsx`, `.xls`, `.csv` — maximum 10 MB per file. Files with no data rows are rejected.
+</Warning>
+
+---
+
+### Carga Movimiento de Banco — Daily bank movement upload
+
+Navigate to **Carga Movimiento de Banco** in the module dropdown to upload the daily bank movement file.
+
+The page opens with two summary cards showing all movement uploads registered for **yesterday** and **today**. These cards refresh automatically after a successful upload.
+
+**Steps to upload a new movement file:**
+
+1. **Select bank** — choose the bank from the **Banco** dropdown. The list includes active banks plus any pre-configured Banco Plaza accounts.
+2. **Opening balance (optional)** — if required, enter the opening balance in the **Saldo Inicial** field (e.g., `50000.75`). This field accepts decimals up to two places.
+3. **Drop or select file** — drag a single Excel (`.xlsx`, `.xls`) or CSV (`.csv`) file into the upload zone, or click to open a file picker.
+   - The file is validated after selection and a progress bar appears.
+   - Click **Quitar** to remove the file and start over.
+4. **Confirm** — the **Confirmar** button activates once a bank is selected and a valid file is loaded. Click to submit.
+
+On success, the two summary cards refresh to reflect the new upload. The form clears automatically.
+
+<Tip>
+  Check the **Cargas de Hoy** card before uploading to confirm whether a movement file for a particular bank has already been loaded today, to avoid duplicates.
+</Tip>
+
+---
+
+### Genera Movimientos Total — Generate consolidated movements
+
+Navigate to **Genera Movimientos Total** in the module dropdown to produce the consolidated bank movement file.
+
+**Steps:**
+
+1. **Select type** — choose **Venezuela** or **Plaza** from the type dropdown.
+2. **Select exchange rate** — for the Venezuela type, choose the applicable BCV rate from the **Tasa** dropdown. Each option shows the rate amount and its date.
+3. **Confirm** — click **Confirmar** to generate the consolidated file. A loading overlay appears while the server processes the request.
+
+On success, a confirmation message is displayed. If errors occur, they are reported in an alert.
+
+---
+
+### Reportes — Bank balance reports
+
+Navigate to **Reportes** in the module dropdown to query bank balances over a custom date range.
+
+**Steps:**
+
+1. **Set date range** — select **Fecha Desde** and **Fecha Hasta**. Both fields default to the last 30 days through today. The start date cannot exceed the end date; neither date can be in the future.
+2. **Consultar** — click to run the query. A loading indicator appears while the system retrieves the data.
+
+**Results table** — columns: Bank, Debe (debit), Haber (credit), Saldo (balance). A totals row at the bottom sums all values across banks.
+
+If no records exist for the selected period, an informational alert is displayed.
+
+Click **Refrescar** in the results header to re-run the same query.
+
+<Note>
+  The results show accounting balances (Debe/Haber/Saldo), not the operational available/lent balances shown in the Negocio module reports. Use this view for accounting reconciliation and period closing.
+</Note>

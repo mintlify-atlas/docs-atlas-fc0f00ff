@@ -1,0 +1,82 @@
+---
+title: "Reportes: financial and operational reports"
+description: "Access bank balance reports, vault totals, and TCOL/TPROD aggregated and detailed financial reports, each gated by individual permissions."
+---
+
+The Reportes module provides financial and operational reports drawn directly from Marbes platform data. Each report is controlled by its own permission, so you see only the reports your administrator has granted you access to. All reports display amounts in bolivars (VES) and can be exported to Excel for offline analysis.
+
+## Access and permissions
+
+You need the `reportes` role or the `admin` role to access this module. Each individual report also requires its own sub-permission:
+
+| Report | Required permission |
+|---|---|
+| General por Banco | `reporte_general_banco` |
+| Total Bóveda | `reporte_total_boveda` |
+| TCOL TPROD Agregado | `reporte_tcol_tprod_agregado` |
+| TCOL TPROD Detalle | `reporte_tcol_tprod_detalle` |
+
+<Note>
+Users with the `admin` role have access to all reports regardless of individual permission assignment.
+</Note>
+
+<Warning>
+If you open the Reportes module and see no report cards, your account has not been granted any report permissions. Contact your administrator to request access to the reports you need.
+</Warning>
+
+## Available reports
+
+<CardGroup cols={2}>
+  <Card title="General por Banco" icon="building-columns">
+    **Endpoint:** `GET /report/general-por-banco`
+
+    **Permission:** `reporte_general_banco`
+
+    Shows the financial position of every bank account registered in the platform. For each bank, the report lists the bank name and code alongside three VES amounts: total funds (Monto VES), available funds (Disponible VES), and funds currently on loan (Prestado VES). The figures combine TCOL fund balances with entries from the movement ledger (`movimientos_fondos`), giving you a consolidated view of funds across all accounts.
+
+    Use this report to monitor overall liquidity per bank and spot any discrepancies between total and available balances.
+  </Card>
+
+  <Card title="Total Bóveda" icon="vault">
+    **Endpoint:** `GET /report/total-boveda`
+
+    **Permission:** `reporte_total_boveda`
+
+    Presents a summary split into two sections: a consolidated total covering all bank accounts except the Bóveda, followed by the Bóveda balance as a separate line item. Each row shows a type label, a description, Monto VES, Disponible VES, and Prestado VES. The `TOTAL_BANCOS` row is visually highlighted to make the aggregate figure easy to identify.
+
+    Use this report to understand the separation between operating bank funds and vault holdings at a glance.
+  </Card>
+
+  <Card title="TCOL TPROD Agregado" icon="table">
+    **Endpoint:** `GET /report/tcol-tprod-agregado`
+
+    **Permission:** `reporte_tcol_tprod_agregado`
+
+    Aggregates loan product (TPROD) activity by collection batch (TCOL). Each row represents one TCOL and shows its reference number, receipt date, associated bank, TCOL monto and prestado amounts in VES, the total number of TPROD records linked to it, and the aggregate totals for prestado and pagado amounts across all those TPRODs.
+
+    Use this report to evaluate collection performance at the batch level—for example, to see how much of a given TCOL has been repaid versus how much remains outstanding.
+  </Card>
+
+  <Card title="TCOL TPROD Detalle" icon="list">
+    **Endpoint:** `GET /report/tcol-tprod-detalle`
+
+    **Permission:** `reporte_tcol_tprod_detalle`
+
+    Expands each TCOL into a line-by-line breakdown of individual TPROD records. Every row shows the TCOL reference, date, and bank alongside the individual TPROD's total VES amount, prestado VES, pagado VES, the applicable exchange rate (tasa), and the client's name and cédula/RIF.
+
+    Use this report when you need to investigate a specific client's loan status within a collection batch or when you need to reconcile individual transactions rather than batch totals.
+  </Card>
+</CardGroup>
+
+## Opening a report
+
+Click any report card to open its data modal. The report fetches live data from the API when the modal opens and displays it in a table. Click **Exportar a Excel** in the modal footer to download the current data as an `.xlsx` file. Each report has a dedicated export filename:
+
+| Report | Export filename |
+|---|---|
+| General por Banco | `reporte_general_por_banco.xlsx` |
+| Total Bóveda | `reporte_total_boveda.xlsx` |
+| TCOL TPROD Agregado | `reporte_tcol_tprod_agregado.xlsx` |
+| TCOL TPROD Detalle | `reporte_tcol_tprod_detalle.xlsx` |
+
+Click **Cerrar** or press Escape to dismiss the modal without downloading.

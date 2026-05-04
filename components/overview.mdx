@@ -1,0 +1,49 @@
+---
+title: "Marbes component library: reusable UI primitives"
+description: "Reusable UI components for building Marbes modules — LoadingState, EmptyState, EnhancedTable, Pagination, ConfirmDialog, Toast, and ErrorBoundary."
+---
+
+The Marbes component library lives in `src/components/` and provides a set of purpose-built UI primitives that enforce consistent interaction patterns across every module in the platform. All components are exported from a single barrel file — `src/components/index.js` — so you only ever need one import statement to access the full set.
+
+## Available components
+
+| Component | Description |
+|---|---|
+| `LoadingState` | Centered spinner with a configurable status message |
+| `EmptyState` | Empty-data placeholder with an optional call-to-action button |
+| `EnhancedTable` | Styled table card with a header, optional actions slot, and a row-renderer prop |
+| `Pagination` | Page controls with previous/next buttons and an item-count display |
+| `ConfirmDialog` | Modal confirmation dialog with `danger`, `warning`, `success`, and `info` variants |
+| `Toast` + `useToast` | Floating notification system driven by a React hook |
+| `ErrorBoundary` | Global React error boundary; already wrapped around the app in `App.jsx` |
+
+## Import pattern
+
+Import any combination of components and hooks from the `@/components` alias:
+
+```jsx
+import { LoadingState, EmptyState, useToast } from "@/components";
+```
+
+<Note>
+  `ErrorBoundary` is a default export and must be imported directly when you need a local boundary: `import ErrorBoundary from "@/components/ErrorBoundary"`.
+</Note>
+
+## Explore the components
+
+<CardGroup cols={2}>
+  <Card
+    title="UI components"
+    icon="layout-panel-top"
+    href="/components/ui-components"
+  >
+    Tables, loading states, empty states, dialogs, and toast notifications.
+  </Card>
+  <Card
+    title="Layout components"
+    icon="sidebar"
+    href="/components/layout"
+  >
+    Sidebar, navbar, configurator panel, footer, and the two top-level layouts.
+  </Card>
+</CardGroup>

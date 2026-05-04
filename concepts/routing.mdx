@@ -1,0 +1,53 @@
+---
+title: "Navigation, routing, and session persistence"
+description: "Learn how Marbes organizes its pages, remembers where you were, filters the sidebar by your role, and provides public links for credit applications."
+---
+
+Marbes organizes its interface into three distinct areas: the authenticated dashboard, the sign-in flow, and a public credit application form. Navigation within the dashboard is role-aware — the sidebar only shows the modules you have access to, and each module has its own navigation for switching between views. The app also remembers the last page you visited and returns you there automatically on your next login.
+
+## Main routes
+
+| Path | Area | Access |
+|---|---|---|
+| `/` | Root | Redirects to `/dashboard/home` |
+| `/dashboard/home` | Dashboard home | Authenticated users |
+| `/dashboard/negocio` | Ejecutivo de Negocio module | Role: `negocio` or `admin` |
+| `/dashboard/administracion` | Administración module | Role: `administracion` or `admin` |
+| `/dashboard/contabilidad` | Contabilidad module | Role: `contabilidad` or `admin` |
+| `/dashboard/reportes` | Reportes module | Role: `reportes` or `admin` |
+| `/dashboard/ventas` | Ventas module | Role: `ventas` or `admin` |
+| `/dashboard/cobranza` | Cobranza module | Role: `cobranza` or `admin` |
+| `/dashboard/rrhh` | Recursos Humanos module | Role: `rrhh` or `admin` |
+| `/auth/sign-in` | Sign-in page | Unauthenticated users |
+| `/auth/sign-up` | Sign-up page | Unauthenticated users |
+| `/formulario-solicitud/:token` | Credit application form | Public — no login required |
+
+## Dashboard area (`/dashboard/*`)
+
+The dashboard is the main authenticated area of Marbes. It includes a persistent sidebar on the left and a top navigation bar within each module. You must be signed in to access any `/dashboard/*` route. If you attempt to open a module your role does not permit, you are redirected back to the dashboard home.
+
+## Auth area (`/auth/*`)
+
+The auth area contains the sign-in and sign-up pages. If you are already signed in and navigate to an auth route, Marbes redirects you directly to the dashboard.
+
+## Public credit application form
+
+<Note>
+  The credit application form at `/formulario-solicitud/:token` is publicly accessible — it does not require a Marbes account or login. The link includes a unique token that identifies the specific application.
+</Note>
+
+Clients who receive a credit application link can fill in and submit their application without creating an account. The token in the URL validates the link and pre-fills relevant details in the form. Links are generated and shared by Marbes staff through the platform.
+
+## Last-route persistence
+
+Each time you navigate to a new page inside the dashboard, Marbes saves that route in your browser. When you return to the app while already signed in, you are taken directly back to that page instead of always starting at the dashboard home. This behavior is skipped for the public formulario-solicitud URL so that sharing a credit link always opens the form regardless of any saved route.
+
+## Sidebar navigation
+
+The sidebar lists only the modules your role allows you to access. Modules that require a role you do not hold are hidden entirely — they do not appear as disabled items. If the sidebar has no entries for a module you expect, see [Roles and permissions](/concepts/roles-permissions) for guidance on checking your access with your administrator.
+
+Some modules include expandable sub-items in the sidebar. Click a module entry to expand its sub-navigation. Sub-items are also filtered by your sub-permissions, so only the views you are authorized to use are shown.
+
+## Module sub-navigation
+
+Within each module, a top navigation bar lets you switch between the available views — for example, switching between a list view and a report view inside Negocio. The tabs or links in this bar are filtered by your sub-permissions for that module, so you only see the sections you are authorized to access.

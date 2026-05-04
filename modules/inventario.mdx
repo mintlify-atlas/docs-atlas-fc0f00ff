@@ -1,0 +1,71 @@
+---
+title: "Inventario: POS terminal and SIM card tracking"
+description: "Track POS terminal serials and SIM cards in Marbes with bulk XLSX uploads or individual search and edit for precise inventory control."
+---
+
+The Inventario module gives you complete visibility and control over the physical inventory of POS terminals and SIM cards managed by Marbes. You can load large batches of new devices from a spreadsheet or look up individual items by serial number or SIM card to update their assignment status.
+
+## Access and permissions
+
+You need the `inventario` role or the `admin` role to access this module. The navigation menu shows only the sub-sections your accessible views allow:
+
+| Accessible view key | What it unlocks |
+|---|---|
+| `cargar_inventario` | Bulk XLSX upload (Carga Masiva) |
+| `update_inventario` | Search and edit individual serials/SIMs (Seriales) |
+
+## Home: search inventory
+
+The Home view provides a quick search bar where you can look up a specific device by **serial number** or **SIM card**. Select the search type from the dropdown next to the search field, type the identifier, and click **Buscar**. This is the fastest way to confirm whether a device is registered and which client it is associated with.
+
+## Bulk upload (Carga Masiva)
+
+The Carga Masiva screen supports uploading two types of inventory records:
+
+- **Serial** — POS terminal serial numbers
+- **Sim** — SIM card identifiers
+
+Each type requires slightly different metadata before you upload the file.
+
+<Steps>
+  <Step title="Select the inventory type">
+    Open the **Carga** dropdown in the top navigation and click **Carga Masiva**. Use the **Seleccionar tipo** dropdown to choose **Serial** or **Sim**.
+  </Step>
+  <Step title="Fill in the required metadata">
+    - For **Serial** uploads: choose an **Almacén**, select a **Modelo de Terminal**, and set the **Fecha**.
+    - For **Sim** uploads: choose an **Almacén** and select an **APN - Operador** from the list.
+  </Step>
+  <Step title="Upload your Excel file">
+    Drag your `.xlsx` or `.xls` file onto the drop zone, or click the zone to browse. The file must contain at least one row of data.
+  </Step>
+  <Step title="Confirm the upload">
+    Click **Confirmar**. A spinner indicates that the file is being processed. If any rows have validation errors, an error modal appears. You can download an `errores.xlsx` file listing all problematic rows, correct them, and re-upload.
+  </Step>
+</Steps>
+
+<Note>
+Only `.xlsx` and `.xls` files are accepted. Prepare your spreadsheet to match the expected column format before uploading.
+</Note>
+
+## Edit (Seriales)
+
+The Seriales screen lets you search for any registered device and update its status when needed—for example, to mark a terminal as available again after it is returned from a client.
+
+<Steps>
+  <Step title="Open the Seriales screen">
+    Open the **Carga** dropdown and click **Seriales**.
+  </Step>
+  <Step title="Search for the device">
+    Choose the search type (**Serial** or **SimCard**) from the selector, type the identifier into the search field, and click **Search**.
+  </Step>
+  <Step title="Review the results">
+    The table shows the assigned client (business name and RIF), the contract number and status, the device status (highlighted in green when **Disponible**), and the last assignment date.
+  </Step>
+  <Step title="Edit the record">
+    If the contract status is not **Activo** or **Traspaso**, an **Edit** link appears in the row. Click it to open the edit modal and update the device's assignment or status.
+  </Step>
+</Steps>
+
+<Tip>
+If you need to correct a single device record—for example, to reassign a returned terminal—use the Seriales edit flow rather than uploading a new bulk file. Editing is faster and does not risk overwriting other records in the same batch.
+</Tip>

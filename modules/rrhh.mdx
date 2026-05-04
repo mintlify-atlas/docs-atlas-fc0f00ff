@@ -1,0 +1,83 @@
+---
+title: "Recursos Humanos: employees, roles, and permissions"
+description: "Manage the full employee lifecycle—create staff records, assign roles, configure permissions, and view HR dashboards and reports."
+---
+
+The Recursos Humanos (RRHH) module is where you manage everything related to the people who use the Marbes platform. From here you can register new employees, search and update existing records, create roles with specific permission sets, and assign those roles to users. The roles you configure in RRHH directly control which modules and actions each employee can access across the entire platform.
+
+## Access and permissions
+
+You need the `rrhh` role or the `admin` role to access this module. Within RRHH, three sub-permissions gate specific sections:
+
+| Permission key | What it unlocks |
+|---|---|
+| `ver_empleados` | View and search the employee list |
+| `crear_empleado` | Create new employees, roles, and edit existing roles |
+| `ver_reportes` | View HR reports and statistics |
+
+<Note>
+Users with the `admin` role have full access to all RRHH functions regardless of sub-permission assignment.
+</Note>
+
+## Home: HR dashboard
+
+When you open RRHH, the Home dashboard gives you an at-a-glance overview of workforce data, including:
+
+- Total, active, and inactive employee counts with a month-over-month growth trend
+- Number of new employees registered this month
+- Available roles and total permission count
+- Average permission completeness across all roles
+- A bar chart of employee distribution by department
+- A recent activity feed showing new employees created, roles assigned, and profile updates
+- A breakdown of the most-used roles and their completeness percentages
+
+Quick action buttons on the dashboard let you jump directly to creating a new employee, creating a new role, or viewing reports.
+
+## Sub-sections
+
+<AccordionGroup>
+  <Accordion title="Ver Empleados">
+    The Ver Empleados screen displays a table of all employees registered in the system. You can filter the list in real time using any combination of the following fields:
+
+    - **Nombre** — partial match on first and last name
+    - **Email** — partial match on email address
+    - **Cédula / RIF** — partial match on the identity document
+    - **Estatus** — filter by Activo, Inactivo, or all employees
+
+    Click **Refrescar** at any time to reload the list from the server and clear all active filters.
+
+    Each row in the table shows the employee's full name, email, identity document, job title, and status. Two action icons appear at the end of each row:
+
+    - **Pencil icon** — opens the Edit Employee modal, where you can update the employee's personal and contact information.
+    - **Shield icon** — opens the Roles y Permisos modal, which shows all roles currently assigned to the employee along with their associated module permissions. You can switch to edit mode inside this modal to reassign roles.
+
+    When you reassign roles for an employee, the change takes effect immediately and determines which modules and actions that employee can access throughout the platform.
+  </Accordion>
+
+  <Accordion title="Crear Empleado">
+    The Crear Empleado screen presents three action cards:
+
+    **Nuevo Empleado** — opens the New Employee modal. Fill in the employee's personal details, contact information, job title, and identity document. After the employee is saved successfully, a confirmation modal appears and offers you the option to immediately assign roles to the new user.
+
+    **Nuevo Rol** — opens a two-step role creation modal:
+
+    1. **Step 1 — Role information**: Enter the role name (at least 3 characters) and a description (at least 10 characters), then click **Crear Rol**.
+    2. **Step 2 — Assign permissions**: The available permissions are loaded from the platform and grouped by module in accordions. Check the permissions you want to include in the role, then click **Asignar Permisos** to save. You must select at least one permission.
+
+    **Editar Rol** — opens the Edit Role modal, which lets you modify the name, description, or permission set of any existing role. Changes to a role propagate automatically to all employees currently assigned that role.
+
+    Roles created here become available for assignment in the Ver Empleados section.
+  </Accordion>
+
+  <Accordion title="Reportes Empleados">
+    The Reportes Empleados section (visible to users with the `ver_reportes` permission) provides statistical reports on the workforce, including headcount trends, department distribution, and role usage analytics.
+
+    This section is currently in development. Contact your administrator for more information about available HR reports.
+  </Accordion>
+</AccordionGroup>
+
+## How roles affect platform access
+
+Every module in Marbes—Ventas, Inventario, Reportes, and RRHH itself—reads the roles assigned to the logged-in user and shows only the sections and actions that those roles permit. When you assign or remove a role from an employee in the RRHH module, that change is reflected the next time the employee loads any module page.
+
+This means RRHH is the single source of truth for access control across the platform. Make sure to review role permission sets carefully before assigning them, and remove outdated roles promptly when an employee's responsibilities change.

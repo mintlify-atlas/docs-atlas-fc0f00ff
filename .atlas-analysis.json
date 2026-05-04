@@ -1,0 +1,83 @@
+{
+  "projectType": "saas",
+  "projectName": "Marbes",
+  "projectDescription": "A full-stack financial management platform for handling client contracts, payments, collections, accounting, inventory, HR, and reporting — built with React and deployed via Docker/Nginx.",
+  "theme": "luma",
+  "primaryColor": "#1E3A5F",
+  "lightColor": "#3B82F6",
+  "darkColor": "#0F1F35",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": ["introduction", "quickstart", "deployment"]
+          },
+          {
+            "group": "Modules",
+            "pages": [
+              "modules/negocio",
+              "modules/administracion",
+              "modules/cobranza",
+              "modules/contabilidad",
+              "modules/ventas",
+              "modules/inventario",
+              "modules/rrhh",
+              "modules/reportes"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/authentication",
+              "concepts/roles-permissions",
+              "concepts/routing"
+            ]
+          },
+          {
+            "group": "Components",
+            "pages": [
+              "components/overview",
+              "components/ui-components",
+              "components/layout"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Role-based access control with granular sub-permissions per module",
+    "Ejecutivo de Negocio module: client management, contracts (TCOL/TCON/TPROD), and payment tracking",
+    "Administración module: fund validation, bank account management, and BCV rate configuration",
+    "Cobranza module: collections processing, bank file generation, and reconciliation",
+    "Contabilidad module: accounting entries, bank movements, and financial reports",
+    "Ventas module: sales pipeline, client/affiliate creation, and invoice generation",
+    "Inventario module: inventory tracking with bulk upload via XLSX",
+    "RRHH module: employee management and role assignment",
+    "Reportes module: bank-level reports, vault totals, and TCOL/TPROD breakdowns",
+    "Public credit application form accessible via tokenized link",
+    "Collapsible sidebar with configurable theme and persistent last-route navigation",
+    "Docker multi-stage build with Nginx for production deployment"
+  ],
+  "publicApiSurface": [
+    "sendRequest(endpoint, method, data, navigate?, dispatch?) — authenticated REST calls with JWT",
+    "getSolicitudCreditoByCliente(token, tipoSolicitante, idClienteCredito) — public credit application lookup",
+    "validarTokenSolicitudCredito(token) — validates tokenized form link",
+    "enviarSolicitudCredito(token, formData) — submits credit application (multipart, no JWT)",
+    "getActividadesEconomicas(navigate?, dispatch?) — returns economic activity list",
+    "getPaises(navigate?, dispatch?) — returns country list",
+    "usePermissions() — hook exposing canAccess, canAccessInAnyRole, isAdmin, userRoles",
+    "login(dispatch, user) / logout(dispatch, navigate) — auth context dispatchers",
+    "getRoutesByRole(userRoles) — filters app routes by user roles",
+    "POST /api/auth/login — credential authentication, returns JWT token",
+    "GET /api/report/general-por-banco — bank-level fund report",
+    "GET /api/report/total-boveda — vault total report",
+    "GET /api/report/tcol-tprod-agregado — aggregated TCOL/TPROD report",
+    "GET /api/report/tcol-tprod-detalle — detailed TCOL/TPROD line report",
+    "GET /api/report/solicitud-credito — credit application retrieval",
+    "POST /api/report/solicitud-credito — credit application submission"
+  ]
+}

@@ -1,0 +1,166 @@
+---
+title: "Administración: back-office financial control"
+description: "Validate funds and client payments, manage contract terminations, view clients, generate bank reports, and configure commissions and BCV rates."
+---
+
+The Administration module is the back-office control center for financial operations. Administrators use it to review and approve (or reject) incoming fund payments (TCOL), client payment requests (TPROD), and client reimbursements (TCON). It also provides tools for terminating finalized contracts, viewing client data, generating bank movement reports, and maintaining system configuration such as bank commissions and BCV exchange rates.
+
+<Note>
+  Access to this module requires the `administracion` or `admin` role. Each sub-section is individually gated by a sub-permission. Items your account does not have access to will not appear in the **Administracion** navigation dropdown.
+</Note>
+
+## Navigation
+
+The module shows a top navigation bar with a **Home** link and an **Administracion** dropdown. Click the dropdown to select a sub-section. The main content area updates to show the selected view.
+
+---
+
+## Home dashboard
+
+The Home view loads when you first enter the module and displays a high-level overview of employees, roles, and permissions in the system, including recent activity and quick-action buttons.
+
+---
+
+## Sub-sections
+
+<AccordionGroup>
+  <Accordion title="Ver Fondos — Validate TCOL payments" icon="document-check">
+    **Required permission:** `ver_contratos_adminis`
+
+    This view is split into two columns:
+
+    **Left column — Contracts:** A filterable list of all TCOL contracts in the system.
+
+    **Filters:**
+    - Aportante name
+    - ID/RIF
+    - Amount (exact value or text)
+    - Status (pending, active, revision, cancelled, inactive)
+    - Start date
+    - Responsible party name
+
+    Click any contract card to load its associated TCOL payments in the right column.
+
+    **Right column — Received payments (TCOL):** Once you select a contract, the system loads all TCOL payment records for that contract.
+
+    Each payment card shows:
+    - Amount and currency (USD amounts display the VES equivalent using the BCV rate)
+    - Reference number
+    - Company and bank
+    - Date received
+    - Status chip (pending, accepted, rejected, returned)
+    - Info button to view the full audit trail (traza)
+
+    **For pending payments**, two action buttons appear:
+    - **Confirmar** — opens a confirmation modal to accept the payment.
+    - **Rechazar** — opens a rejection modal.
+
+    After confirming or rejecting, both lists refresh automatically.
+
+    You can also click the info icon on a contract card to open the **Contract Info** modal, which lets you view complete contract details and close contracts from that same panel.
+  </Accordion>
+
+  <Accordion title="Pagos a Clientes — Validate TPROD payments" icon="banknotes">
+    **Required permission:** `ver_pagos_a_cliente`
+
+    This view manages TPROD records — outgoing payments to clients.
+
+    **Left column — TPROD list:** Filterable by bank (multi-select), responsible executive (multi-select), and status.
+
+    When multiple TPRODs share the same client, bank, and registration date, the system groups them into a single card labeled **GRUPO (N TPROD)** showing the aggregated amounts.
+
+    Each TPROD card shows:
+    - Client name (bank name)
+    - Total amount, amount lent, commission, and term
+    - Currency and USD/VES conversion when applicable
+    - Status chip
+
+    **For pending TPRODs**, action buttons appear:
+    - **Aceptar** (or **Aceptar Todo (N)** for groups) — accepts one or all TPRODs in the group simultaneously.
+    - **Rechazar** — rejects the selected TPROD.
+
+    **Right column — TPROD details:** Click a TPROD card to see full contract details, client information, collateral files (downloadable), and any observation images or attachments submitted with the payment request.
+
+    <Tip>
+      Use `Ctrl + click` in the bank and executive filter lists to select multiple values at once.
+    </Tip>
+  </Accordion>
+
+  <Accordion title="Reintegro de Clientes — Validate TCON reimbursements" icon="arrow-uturn-left">
+    **Required permission:** `ver_pagos_de_cliente`
+
+    This view handles TCON records — client reimbursements (money returned by clients).
+
+    **Left column — TCON list:** Filterable by bank, amount, status (pending, accepted, rejected, returned), and currency.
+
+    When multiple TCONs share the same reference number and registration date, the system groups them and marks the card with a purple **Grupo de N TCONs** badge.
+
+    Each TCON card shows:
+    - Bank name
+    - Amount and currency (USD amounts show VES equivalent)
+    - Reference number and dates
+    - Status chip
+
+    **For pending TCONs**, action buttons appear:
+    - **Aceptar** — accepts the individual TCON.
+    - **Rechazar** — rejects the TCON.
+    - **Aceptar Todo (N TCONs)** — accepts all TCONs in a group simultaneously (shown only for grouped records).
+
+    **Right column — Details:** Click a TCON card to see:
+    - Full payment information (amount, bank, reference, dates, status)
+    - Associated TPROD contract details (total amount, amount lent, commission, bank cost, dates)
+    - Collateral files attached to the TCON or TPROD (downloadable)
+  </Accordion>
+
+  <Accordion title="Culminacion de contrato — Contract termination" icon="document-minus">
+    **Required permission:** `culm_contrato`
+
+    Displays all finalized TCOL contracts as an expandable accordion list. Use this view to review the complete history of a closed contract.
+
+    **Filters:**
+    - Aportante name
+    - ID/RIF
+    - Amount (exact or text)
+    - Type (Corporate / Individual)
+
+    Expand any contract row to see four sections:
+
+    1. **Información del Contrato** — amount, available balance, amount lent, amount returned, term, start date, end date, registration date, and status.
+    2. **Información del Aportante** — name, ID/RIF, email, phone, type, and status.
+    3. **Responsable del Contrato** — the fund manager's name and email.
+    4. **Información del Cierre** — closure rate, commission percentage, closure date, closure notes, the person who closed the contract, and who last updated it.
+  </Accordion>
+
+  <Accordion title="Ver Clientes — View clients" icon="users">
+    **Required permission:** `ver_clientes_adminis`
+
+    A read-only view of all credit clients registered in the system. Provides the same paginated, filterable client table available in the Negocio module for cross-reference purposes.
+  </Accordion>
+
+  <Accordion title="Reportes Movimientos Bancarios — Bank movement reports" icon="chart-bar">
+    **Required permission:** `ver_reportes`
+
+    Generates reports on bank movements for reconciliation and accounting review. Select a date range to query the movements registered for that period.
+  </Accordion>
+
+  <Accordion title="Configuración — Bank commissions and rates" icon="cog-6-tooth">
+    **Required permission:** `configuracion`
+
+    The configuration panel provides six actions organized as cards:
+
+    <Note>
+      This section controls system-wide financial parameters. Changes affect all calculations across all modules. Only use it if you are authorized to modify commissions, BCV rates, or fund allocations.
+    </Note>
+
+    | Card | What it does |
+    |---|---|
+    | **Crear Nueva Comisión Banco** | Registers a new bank commission or cost in the system. |
+    | **Editar Comisión Banco** | Modifies an existing bank commission or cost. |
+    | **Agregar Tasa BCV** | Records a new official or parallel BCV exchange rate. |
+    | **Mover Fondos** | Transfers available funds between banks in the system. |
+    | **Nuevo Control de Fondos** | Creates fund allocation quotas for an operator, executive, company, and bank. |
+    | **Editar Control de Fondos** | Reviews and updates existing fund allocation controls for executives. |
+
+    Click the button on each card to open the corresponding modal and complete the action.
+  </Accordion>
+</AccordionGroup>

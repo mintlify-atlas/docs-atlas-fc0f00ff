@@ -1,0 +1,176 @@
+---
+title: "Layout components and sidebar configuration"
+description: "Dashboard layout, collapsible sidebar, top navbar, configurator panel, footer, and how to control layout state programmatically via context."
+---
+
+The Marbes dashboard uses a persistent layout with a collapsible sidebar, a top navbar, a floating configurator panel, and a footer. All layout components read from and write to a shared React context (`useMaterialTailwindController`) so any part of the application can control the shell without prop drilling.
+
+## Layout files
+
+Two top-level layout components live in `src/layouts/`:
+
+| File | Route prefix | Purpose |
+|---|---|---|
+| `dashboard.jsx` | `/dashboard/*` | Full shell: sidenav + navbar + configurator + footer |
+| `auth.jsx` | `/auth/*` | Minimal full-screen wrapper for login and registration pages |
+
+The `Dashboard` layout filters routes by the current user's role permissions before rendering them, so protected pages are never accessible from the browser URL bar.
+
+---
+
+## Sidenav
+
+The collapsible sidebar renders the navigation tree from the `routes` prop. On desktop (`xl` breakpoint and above) it is always visible; on smaller screens it slides in as an overlay controlled by `openSidenav` in context.
+
+**Props**
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `brandImg` | `string` | `"/img/logo-ct.png"` | Logo image path; the `Dashboard` layout switches between light and dark variants based on `sidenavType` |
+| `brandName` | `string` | `"Material Tailwind React"` | Brand name shown when the sidebar is expanded |
+| `routes` | `object[]` | — (required) | Route groups to render; each group has `layout`, `title`, and `pages` |
+
+**Sidenav color options**
+
+Set via the Configurator or programmatically with `setSidenavColor`:
+
+| Value | Appearance |
+|---|---|
+| `white` | Gray-100 gradient |
+| `dark` | Black gradient |
+| `green` | Green-400 → green-600 |
+| `orange` | Orange-400 → orange-600 |
+| `red` | Red-400 → red-600 |
+| `pink` | Pink-400 → pink-600 |
+
+**Sidenav type options**
+
+Set via the Configurator or programmatically with `setSidenavType`:
+
+| Value | Background |
+|---|---|
+| `dark` | `bg-gradient-to-br from-gray-800 to-gray-900` |
+| `white` | `bg-white shadow-sm` |
+| `transparent` | `bg-transparent` |
+
+### Collapsing the sidebar programmatically
+
+```jsx
+import { useMaterialTailwindController, setSidenavCollapsed } from "@/context";
+
+function CollapseToggle() {
+  const [controller, dispatch] = useMaterialTailwindController();
+  const { sidenavCollapsed } = controller;
+
+  return (
+    <Button onClick={() => setSidenavCollapsed(dispatch, !sidenavCollapsed)}>
+      {sidenavCollapsed ? "Expandir" : "Colapsar"} Menú
+    </Button>
+  );
+}
+```
+
+When collapsed, the sidebar narrows to `w-20` (icon-only mode) and all submenus close automatically. Tooltips appear on hover to preserve discoverability.
+
+---
+
+## DashboardNavbar
+
+The top navigation bar renders automatically inside the `Dashboard` layout. It has no required props; it reads everything it needs from context and from `useLocation`.
+
+**What it renders**
+
+- **Breadcrumbs** — derived from the current URL path (`layout / page`)
+- **Search input** — a global search field (styling only; connect to your search handler)
+- **Sidebar toggle** — hamburger button visible on screens below the `xl` breakpoint
+- **User menu** — shows `ProfileMenu` when a user is stored in `localStorage`; shows a "Sign In" button otherwise
+- **Notification bell** — dropdown menu for recent notifications
+- **Configurator trigger** — gear icon that opens the `Configurator` panel
+
+The navbar sticks to the top of the viewport when `fixedNavbar` is `true` in context (the default). Toggle this in the Configurator.
+
+---
+
+## Configurator
+
+A floating settings drawer that slides in from the right edge of the screen. Users access it via the gear icon in the navbar or the floating gear button in the bottom-right corner of the page.
+
+**What users can change**
+
+| Setting | Context action | Values |
+|---|---|---|
+| Sidenav color | `setSidenavColor` | `white`, `dark`, `green`, `orange`, `red`, `pink` |
+| Sidenav type | `setSidenavType` | `dark`, `transparent`, `white` |
+| Navbar fixed | `setFixedNavbar` | `true` / `false` |
+
+The Configurator takes no props. Open and close it from anywhere in the application:
+
+```jsx
+import { useMaterialTailwindController, setOpenConfigurator } from "@/context";
+
+function OpenSettings() {
+  const [, dispatch] = useMaterialTailwindController();
+
+  return (
+    <Button onClick={() => setOpenConfigurator(dispatch, true)}>
+      Open Configurator
+    </Button>
+  );
+}
+```
+
+---
+
+## Footer
+
+A minimal footer component rendered at the bottom of each dashboard page.
+
+**Props**
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `brandName` | `string` | `"Creative Tim"` | Brand name in the copyright line |
+| `brandLink` | `string` | `"https://www.creative-tim.com"` | URL for the brand name link |
+| `routes` | `object[]` | See source | Footer navigation links (currently commented out in the template) |
+
+---
+
+## Context state reference
+
+All layout behavior is driven by a single context. Read the full state with `useMaterialTailwindController` and update it with the provided action functions.
+
+```jsx
+import { useMaterialTailwindController, setSidenavCollapsed } from "@/context";
+
+const [controller, dispatch] = useMaterialTailwindController();
+setSidenavCollapsed(dispatch, true);
+```
+
+**State keys**
+
+| Key | Type | Description |
+|---|---|---|
+| `openSidenav` | `boolean` | Whether the sidenav overlay is open (mobile only) |
+| `sidenavCollapsed` | `boolean` | Whether the sidenav is in icon-only collapsed mode (desktop) |
+| `sidenavColor` | `string` | Active accent color for nav item highlights |
+| `sidenavType` | `"dark" \| "white" \| "transparent"` | Sidenav background style |
+| `transparentNavbar` | `boolean` | Reserved for transparent navbar mode |
+| `fixedNavbar` | `boolean` | When `true`, the navbar sticks to the top on scroll |
+| `openConfigurator` | `boolean` | Whether the Configurator drawer is open |
+| `user` | `object` | Authenticated user data from `localStorage` |
+| `isAuthenticated` | `boolean` | Authentication state |
+
+**Context action functions**
+
+| Function | Signature | Description |
+|---|---|---|
+| `setOpenSidenav` | `(dispatch, value: boolean)` | Show or hide the mobile sidenav overlay |
+| `setSidenavCollapsed` | `(dispatch, value: boolean)` | Collapse or expand the desktop sidenav |
+| `setSidenavColor` | `(dispatch, color: string)` | Change the sidenav accent color |
+| `setSidenavType` | `(dispatch, type: string)` | Change the sidenav background style |
+| `setFixedNavbar` | `(dispatch, value: boolean)` | Toggle sticky navbar |
+| `setOpenConfigurator` | `(dispatch, value: boolean)` | Open or close the Configurator drawer |
+
+<Info>
+  Changes made through the context are in-memory only and reset on page reload. If you want to persist user preferences, write the relevant state keys to `localStorage` inside a `useEffect` and rehydrate them in the context provider's initial state.
+</Info>

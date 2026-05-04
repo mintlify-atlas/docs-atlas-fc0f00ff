@@ -1,0 +1,112 @@
+---
+title: "Deploy Marbes: Docker development and production"
+description: "Run Marbes in development with Vite hot reload or build a production Nginx image using Docker multi-stage builds and docker-compose."
+---
+
+Marbes ships with two Docker configurations: a development setup that mounts your source code and enables hot module replacement, and a production multi-stage build that compiles the app and serves the static output from Nginx. Both are managed through `docker-compose.yml`.
+
+<Warning>
+  The production build requires the `VITE_API_URL` build argument. If you omit it, the app falls back to the default value baked into `vite.config.js` (`http://192.168.0.185:7780`), which will not be reachable in most environments. Always set `VITE_API_URL` before building for production.
+</Warning>
+
+<Tabs>
+  <Tab title="Development">
+    The development container is defined in `Dockerfile.dev`. It runs the Vite dev server on port `5173` with hot module replacement enabled via polling — required for file-change detection inside Docker.
+
+    **Start the development server:**
+
+    ```bash
+    docker-compose up marbes-dev
+    ```
+
+    **Start in detached mode:**
+
+    ```bash
+    docker-compose up -d marbes-dev
+    ```
+
+    Once running, open `http://localhost:5173` in your browser. Any changes you save to source files are reflected immediately without restarting the container.
+
+    **View logs:**
+
+    ```bash
+    docker-compose logs -f marbes-dev
+    ```
+
+    **Stop the server:**
+
+    ```bash
+    docker-compose down
+    ```
+
+    The dev image is based on `node:20-alpine` and uses `pnpm` to install dependencies from a frozen lockfile.
+  </Tab>
+
+  <Tab title="Production">
+    The production image uses a two-stage build defined in `Dockerfile`:
+
+    1. **Builder stage** (`node:20-alpine`) — installs dependencies with `pnpm`, injects `VITE_API_URL` as a build argument, and runs `pnpm run build` to produce the static `dist/` directory.
+    2. **Nginx stage** (`nginx:alpine`) — copies the `dist/` output and a custom `nginx.conf`. Nginx listens on port 80, serves static assets with a one-year cache policy, and handles SPA routing by falling back to `index.html` for all unmatched paths.
+
+    **Set your API URL, then start with docker-compose:**
+
+    ```bash
+    VITE_API_URL=https://api.marbes.org docker-compose --profile production up marbes-prod
+    ```
+
+    **Or build and run the image manually:**
+
+    ```bash
+    # Build the image
+    docker build \
+      --build-arg VITE_API_URL=https://api.marbes.org \
+      -t marbes-frontend:latest .
+
+    # Run the container
+    docker run -d -p 80:80 --name marbes-frontend marbes-frontend:latest
+    ```
+
+    The `docker-compose.yml` maps container port 80 to host port 8080 and caps memory at 256 MB (reserved: 128 MB).
+
+    **Stop and remove the container:**
+
+    ```bash
+    docker stop marbes-frontend
+    docker rm marbes-frontend
+    ```
+
+    The Nginx configuration also exposes a `/health` endpoint that returns `200 healthy` — useful for load balancer health checks.
+  </Tab>
+</Tabs>
+
+## Useful commands
+
+```bash
+# Rebuild images without using the Docker layer cache
+docker-compose build --no-cache
+
+# List running containers
+docker ps
+
+# Open a shell inside the development container
+docker exec -it marbes-frontend-dev sh
+
+# Stream live logs from the development container
+docker logs -f marbes-frontend-dev
+
+# Stop all containers and remove volumes
+docker-compose down -v
+
+# Remove all stopped containers, dangling images, and build cache
+docker system prune -a
+```
+
+## Nginx configuration summary
+
+The custom `nginx.conf` applied in the production image includes:
+
+- **SPA routing** — `try_files $uri $uri/ /index.html` ensures React Router handles client-side navigation correctly.
+- **Static asset caching** — JS, CSS, fonts, and images are cached for one year with `Cache-Control: public, immutable`.
+- **Gzip compression** — enabled for HTML, CSS, JS, JSON, and XML responses over 1 KB.
+- **Security headers** — `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `X-XSS-Protection: 1; mode=block`.
+- **Health check** — `GET /health` returns `200` with body `healthy`.

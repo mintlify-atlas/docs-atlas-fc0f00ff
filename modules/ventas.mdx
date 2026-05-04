@@ -1,0 +1,116 @@
+---
+title: "Ventas: sales, contracts, and client management"
+description: "Create and manage sales, clients, affiliates, contracts, invoices, and representatives through bulk XLSX uploads or individual entry."
+---
+
+The Ventas module is the central hub for all sales activity on the Marbes platform. Use it to register new clients, manage their bank affiliations, issue contracts, record invoices, and track representative information—all from a single interface. You can load records in bulk from a spreadsheet or work with individual entries one at a time.
+
+## Access and permissions
+
+You need the `ventas` role or the `admin` role to access this module. Within Ventas, the accessible views your role grants control which menu items appear:
+
+| Accessible view key | What it unlocks |
+|---|---|
+| `cargar_ventas` | Bulk XLSX upload (Carga Masiva) |
+| `cargar_individual_ventas` | Individual record lookup and entry (Carga Individual) |
+
+The navigation menu automatically hides options you don't have access to. If an expected action is missing, ask your administrator to review your accessible views assignment.
+
+## Home: search and view sales records
+
+When you open Ventas, the Home dashboard appears. It contains a search bar where you can look up an existing record by **serial number** or **SIM card** number. Once a result loads, the dashboard displays cards covering:
+
+- **Información del Cliente** — RIF, commercial name, commercial activity, taxpayer type, IVA retention, email, mobile, city, and creation date.
+- **Información del Representante** — identity document, name, position, email, and mobile.
+- **Información de Afiliación Bancaria** — bank, account type, account number, and affiliate number.
+- **Información de Puntos de Venta** — contract number, contract type, POS model, business mode, and warehouse.
+- **Información de Cobros** — payment number, payment method, reference, currency, amount, discount, exchange rate, and status.
+- **Información de Domiciliación** — direct-debit payment details mirroring the cobro fields.
+- **Información del Servicio** — order number, operator, SIM serial, POS model and serial, and delivery status.
+
+Hover over any value to copy it to your clipboard.
+
+## Bulk upload (Carga Masiva)
+
+<Note>
+You need the `cargar_ventas` permission to see this menu option.
+</Note>
+
+The Carga Masiva screen lets you upload many sales records at once from an Excel file.
+
+<Steps>
+  <Step title="Select the upload type">
+    Open the **Carga** dropdown in the top navigation and click **Carga Masiva**. The type selector defaults to **Ventas**—leave it set to Ventas.
+  </Step>
+  <Step title="Choose a warehouse">
+    Select the destination **Almacén** from the dropdown list. The list is populated from the platform's warehouse registry.
+  </Step>
+  <Step title="Set the date">
+    Enter the sale date in the **Fecha** field using the date picker.
+  </Step>
+  <Step title="Upload your Excel file">
+    Drag your `.xlsx` or `.xls` file onto the drop zone, or click the zone to browse for the file. The file must be under **5 MB** and must contain at least one row of data.
+  </Step>
+  <Step title="Confirm the upload">
+    Click **Confirmar**. A loading spinner appears while the file is processed. If any rows contain errors, an error modal opens and lets you download an `errores.xlsx` file listing the problematic records so you can fix and re-upload them.
+  </Step>
+</Steps>
+
+<Note>
+Only `.xlsx` and `.xls` files are accepted. Plain CSV files are not supported.
+</Note>
+
+## Individual entry (Carga Individual)
+
+<Note>
+You need the `cargar_individual_ventas` permission to see this menu option.
+</Note>
+
+The Carga Individual screen lets you look up a specific client and view or create their complete sales record. Use the search bar at the top to find a client by **RIF** or **Nombre Comercial**, then click **Search**.
+
+Results are organized into collapsible accordion sections. Each section supports paginated cards so large datasets don't overwhelm the page. You can edit fields directly from these cards — either field-by-field or by toggling **Editar Bloque** to update an entire section at once.
+
+To create a brand-new client record, click **New Cliente** in the header bar. This opens a multi-step modal that walks you through all five forms in sequence.
+
+## Forms reference
+
+Each of the following forms is part of the new-client creation flow. All forms validate input before submission.
+
+### Client form
+
+Captures the core business information for a new client.
+
+| Field | Format / Notes |
+|---|---|
+| Razón Social | Free text — the legal business name |
+| RIF | `X-00000000-0` (e.g., `V-12345678-9`) |
+| Actividad Comercial | Selected from a platform-managed list |
+| Estado / Ciudad | Cascading selectors — choose state first, then city |
+| Municipalidad | Free text |
+| Dirección | Free text |
+| Código Postal | 4 digits only |
+| Almacén | Selected from the warehouse list |
+| Email | Standard email format (`test@marbes.org`) |
+| Número Telefónico | `0XXX-XXXXXXX` (e.g., `0414-1234567`) |
+| Ciudad Registro | Free text |
+| Registro Mercantil | Free text |
+| No. Registro | Free text |
+| Tomo Registro | Free text |
+| Cláusula Delegatoria | Free text |
+| Cargar Documento | Attach the supporting legal document |
+
+### Affiliate form (Afiliado)
+
+Records the client's bank affiliation details, including the bank, account type, account number, and affiliate number. The RIF must pass the same `X-00000000-0` validation as the client form.
+
+### Contract form (Contrato)
+
+Captures contract details such as the negotiation type, rate, POS model and serial, SIM serial, operator, contract type, and any observations. Each contract is linked to the client created in the client form.
+
+### Invoice form (Factura)
+
+Records payment information for the contract: payment method, frequency, reference number, amount and currency, exchange rate, payment date, invoice status, and a free-text concept field.
+
+### Representative form (Representante)
+
+Captures the legal representative's identity document (cédula or RIF), first name, last name, position, email, and mobile number. Multiple representatives can be linked to a single client.

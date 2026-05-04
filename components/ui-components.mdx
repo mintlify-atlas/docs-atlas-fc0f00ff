@@ -1,0 +1,404 @@
+---
+title: "UI components: tables, states, dialogs, and toasts"
+description: "Props, usage examples, and best practices for LoadingState, EmptyState, EnhancedTable, Pagination, ConfirmDialog, and the Toast notification system."
+---
+
+These components provide consistent UX patterns across all Marbes modules. Use them instead of rolling your own loading spinners, empty states, or confirmation flows — they are already styled to match the dashboard's visual language and handle edge cases such as empty data sets and async loading indicators.
+
+## LoadingState
+
+Renders a centered spinner with a status message. Use it whenever a module is fetching data.
+
+**Props**
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `message` | `string` | `"Cargando..."` | Text displayed below the spinner |
+
+```jsx
+import { LoadingState } from "@/components";
+
+function ClientList() {
+  const [loading, setLoading] = useState(true);
+
+  if (loading) {
+    return <LoadingState message="Cargando clientes..." />;
+  }
+
+  return <div>{/* your content */}</div>;
+}
+```
+
+<Tip>
+  Always prefer `LoadingState` over an inline `<div>Cargando...</div>`. It keeps the spinner centered and consistent with the rest of the platform.
+</Tip>
+
+---
+
+## EmptyState
+
+Renders a placeholder when a data set is empty. Accepts an optional action button so users can immediately create their first record.
+
+**Props**
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `title` | `string` | `"No hay datos"` | Primary heading |
+| `description` | `string` | `"No se encontraron resultados"` | Supporting text |
+| `action` | `string` | — | Button label; renders a button only when both `action` and `onAction` are provided |
+| `onAction` | `function` | — | Click handler for the action button |
+| `icon` | `Component` | `InboxIcon` | Any Heroicons outline component |
+
+```jsx
+import { EmptyState } from "@/components";
+import { UserPlusIcon } from "@heroicons/react/24/outline";
+
+function ClientList() {
+  const clients = [];
+
+  if (clients.length === 0) {
+    return (
+      <EmptyState
+        title="No hay clientes registrados"
+        description="Comienza agregando tu primer cliente para gestionar tus operaciones"
+        action="Agregar Primer Cliente"
+        onAction={() => setOpenModal(true)}
+        icon={UserPlusIcon}
+      />
+    );
+  }
+
+  return <div>{/* render list */}</div>;
+}
+```
+
+---
+
+## EnhancedTable
+
+A styled Material Tailwind card that wraps a `<table>` element. The first column is sticky on horizontal scroll. An empty `data` array renders an inline "no data" message automatically.
+
+**Props**
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `title` | `string` | Yes | Card heading |
+| `subtitle` | `string` | No | Secondary heading line |
+| `headers` | `string[]` | Yes | Column header labels |
+| `data` | `array` | Yes | Rows to render |
+| `renderRow` | `(item, classes, index) => JSX` | Yes | Row renderer function; receives the row item, pre-calculated TD class string, and row index |
+| `actions` | `ReactNode` | No | Buttons or controls placed in the card header |
+
+```jsx
+import { EnhancedTable } from "@/components";
+import { Button, Chip, Typography } from "@material-tailwind/react";
+import { PlusIcon } from "@heroicons/react/24/outline";
+
+const TABLE_HEAD = ["Nombre", "Email", "Estado", "Acciones"];
+
+const clients = [
+  { id: 1, nombre: "Juan Pérez", email: "juan@email.com", activo: true },
+  { id: 2, nombre: "María García", email: "maria@email.com", activo: false },
+];
+
+function ClientTable() {
+  return (
+    <EnhancedTable
+      title="Clientes"
+      subtitle="Gestiona tu cartera de clientes"
+      headers={TABLE_HEAD}
+      data={clients}
+      renderRow={(client, classes) => (
+        <tr key={client.id}>
+          <td className={classes}>
+            <Typography variant="small" color="blue-gray">
+              {client.nombre}
+            </Typography>
+          </td>
+          <td className={classes}>
+            <Typography variant="small" color="blue-gray">
+              {client.email}
+            </Typography>
+          </td>
+          <td className={classes}>
+            <Chip
+              value={client.activo ? "Activo" : "Inactivo"}
+              color={client.activo ? "green" : "gray"}
+              size="sm"
+            />
+          </td>
+          <td className={classes}>
+            <Button size="sm" variant="text">Editar</Button>
+          </td>
+        </tr>
+      )}
+      actions={
+        <Button color="blue" className="flex items-center gap-2">
+          <PlusIcon className="h-5 w-5" />
+          Agregar Cliente
+        </Button>
+      }
+    />
+  );
+}
+```
+
+---
+
+## Pagination
+
+Page navigation controls with previous/next icon buttons, ellipsis-aware page number buttons, and an item-count summary line.
+
+**Props**
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `currentPage` | `number` | — | The currently active page (1-indexed) |
+| `totalPages` | `number` | — | Total number of pages |
+| `onPageChange` | `(page: number) => void` | — | Called when the user selects a page |
+| `itemsPerPage` | `number` | `10` | Used to compute the item-range label |
+| `totalItems` | `number` | `0` | Total record count for the label |
+
+```jsx
+import { Pagination } from "@/components";
+import { useState, useEffect } from "react";
+
+function PaginatedList({ allData }) {
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
+  const totalPages = Math.ceil(allData.length / itemsPerPage);
+
+  const pageData = allData.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
+
+  // Reset to page 1 when filters change
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [allData]);
+
+  return (
+    <>
+      {pageData.map((item) => (
+        <div key={item.id}>{item.nombre}</div>
+      ))}
+
+      <Pagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        onPageChange={setCurrentPage}
+        itemsPerPage={itemsPerPage}
+        totalItems={allData.length}
+      />
+    </>
+  );
+}
+```
+
+---
+
+## ConfirmDialog
+
+A centered modal dialog for destructive or irreversible actions. The `type` prop controls the icon and button color. Pass `loading={true}` while the async action is in flight to disable the buttons and show a spinner on the confirm button.
+
+**Props**
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `open` | `boolean` | — | Controls dialog visibility |
+| `onClose` | `function` | — | Called when the user dismisses the dialog |
+| `onConfirm` | `function` | — | Called when the user clicks the confirm button |
+| `title` | `string` | `"Confirmar acción"` | Dialog heading |
+| `message` | `string` | `"¿Estás seguro de realizar esta acción?"` | Body text |
+| `confirmText` | `string` | `"Confirmar"` | Confirm button label |
+| `cancelText` | `string` | `"Cancelar"` | Cancel button label |
+| `type` | `"warning" \| "danger" \| "success" \| "info"` | `"warning"` | Controls the icon and button color |
+| `loading` | `boolean` | `false` | Disables buttons and shows a spinner on confirm |
+
+```jsx
+import { ConfirmDialog } from "@/components";
+import { useState } from "react";
+
+function DeleteButton({ onDelete }) {
+  const [open, setOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const handleConfirm = async () => {
+    setLoading(true);
+    try {
+      await onDelete();
+      setOpen(false);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <>
+      <Button onClick={() => setOpen(true)} color="red">
+        Eliminar
+      </Button>
+
+      <ConfirmDialog
+        open={open}
+        onClose={() => setOpen(false)}
+        onConfirm={handleConfirm}
+        title="Eliminar Cliente"
+        message="¿Estás seguro de eliminar este cliente? Esta acción no se puede deshacer."
+        confirmText="Sí, eliminar"
+        cancelText="Cancelar"
+        type="danger"
+        loading={loading}
+      />
+    </>
+  );
+}
+```
+
+<Warning>
+  Always use `type="danger"` for delete operations so users receive a clear visual signal that the action is irreversible.
+</Warning>
+
+---
+
+## Toast and useToast
+
+The `useToast` hook manages a list of active toast notifications. Render each toast returned by the hook using the `Toast` component.
+
+### useToast API
+
+| Method | Signature | Description |
+|---|---|---|
+| `success` | `(message: string, duration?: number) => void` | Green success notification |
+| `error` | `(message: string, duration?: number) => void` | Red error notification |
+| `warning` | `(message: string, duration?: number) => void` | Amber warning notification |
+| `info` | `(message: string, duration?: number) => void` | Blue informational notification |
+| `showToast` | `(message: string, type: string, duration: number) => void` | Generic method used internally by the above |
+| `toasts` | `Toast[]` | The current list of active toasts |
+| `removeToast` | `(id: number) => void` | Remove a toast by its ID |
+
+### Toast props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `message` | `string` | — | Notification text |
+| `type` | `"success" \| "error" \| "warning" \| "info"` | `"info"` | Controls icon and color |
+| `duration` | `number` | `3000` | Auto-dismiss delay in milliseconds |
+| `onClose` | `function` | — | Called when the toast is dismissed |
+
+```jsx
+import { Toast, useToast } from "@/components";
+
+function SaveForm() {
+  const toast = useToast();
+
+  const handleSave = async () => {
+    try {
+      await saveData();
+      toast.success("¡Datos guardados exitosamente!");
+    } catch (error) {
+      toast.error("Error al guardar los datos");
+    }
+  };
+
+  return (
+    <>
+      <Button onClick={handleSave}>Guardar</Button>
+
+      {toast.toasts.map((t) => (
+        <Toast
+          key={t.id}
+          message={t.message}
+          type={t.type}
+          duration={t.duration}
+          onClose={() => toast.removeToast(t.id)}
+        />
+      ))}
+    </>
+  );
+}
+```
+
+---
+
+## ErrorBoundary
+
+A class-based React error boundary. In development, it renders the error stack trace inside the fallback UI. In production, it shows a user-friendly message with "Reload" and "Go to Home" buttons. On reset, it navigates to `/dashboard/home`.
+
+**Props**
+
+| Prop | Type | Description |
+|---|---|---|
+| `children` | `ReactNode` | The subtree to protect |
+
+<Note>
+  `ErrorBoundary` is already wrapped around the entire application in `App.jsx`. You only need to add additional instances when you want to isolate a specific high-risk subtree from crashing the rest of the UI.
+</Note>
+
+```jsx
+import ErrorBoundary from "@/components/ErrorBoundary";
+
+function RiskyFeature() {
+  return (
+    <ErrorBoundary>
+      <ComponentThatMightThrow />
+    </ErrorBoundary>
+  );
+}
+```
+
+---
+
+## Custom CSS utility classes
+
+`src/styles/custom.css` defines a set of utility classes you can add to any element.
+
+### Animation classes
+
+| Class | Effect |
+|---|---|
+| `fade-in` | Fades the element in from 10 px below its final position (0.5 s) |
+| `stagger-item` | `fade-in` with staggered delays for up to 5 consecutive siblings |
+| `card-hover` | Lifts the element 5 px and deepens its shadow on hover |
+| `glass-effect` | Semi-transparent frosted-glass background |
+| `badge-pulse` | Radiating ring animation on a badge or chip |
+| `glow-effect` | Pulsing blue box-shadow for highlighting important elements |
+
+### Loading state classes
+
+| Class | Effect |
+|---|---|
+| `skeleton` | Animated gradient sweep for skeleton loading placeholders |
+| `shimmer` | Shimmer sweep variant for loading state shapes |
+| `button-loading` | Hides button text and overlays a spinning border indicator |
+
+### List class
+
+| Class | Effect |
+|---|---|
+| `list-divided` | Adds a 1 px bottom border and vertical spacing between all children except the last |
+
+```jsx
+// Card with hover lift
+<Card className="card-hover">...</Card>
+
+// Staggered list entrance
+<ul>
+  <li className="stagger-item">Item 1</li>
+  <li className="stagger-item">Item 2</li>
+  <li className="stagger-item">Item 3</li>
+</ul>
+
+// Skeleton placeholder
+<div className="skeleton h-4 w-full rounded" />
+
+// Pulsing badge
+<Chip className="badge-pulse" color="red" value="Nuevo" />
+
+// Divided list
+<ul className="list-divided">
+  <li>Entry A</li>
+  <li>Entry B</li>
+</ul>
+```

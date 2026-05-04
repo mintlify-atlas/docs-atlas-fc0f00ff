@@ -1,81 +1,81 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
-icon: 'rocket'
+title: "Get started with Marbes: sign in and navigate modules"
+description: "Learn how to sign in to Marbes, navigate role-based modules, use sub-navigation within each section, and generate your first report."
 ---
 
-## Get started in three steps
+This guide walks you through signing in to Marbes, finding your way around the module-based interface, and using the Reportes module to produce your first output. You will need a user account created by your platform administrator before you begin.
 
-Get your documentation site running locally and make your first customization.
+<Steps>
+  <Step title="Access the application">
+    Open the URL provided by your administrator in a modern browser. Marbes runs as a single-page application and does not require any installation on your device.
 
-### Step 1: Set up your local environment
+    <Tip>
+      If you have signed in before, Marbes restores your last-visited page automatically. You will be taken directly to where you left off instead of the home screen.
+    </Tip>
+  </Step>
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+  <Step title="Sign in">
+    The login dialog appears on the landing page. Enter your credentials:
 
-### Step 2: Deploy your changes
+    - **Email** — your organization email address. The field is pre-populated with `@marbes.com`; type your username before the `@` symbol or replace the value entirely.
+    - **Password** — your account password. Use the eye icon to toggle visibility.
+    - **Remember Me** — check this box to save your email address for future sessions.
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    Click **Sign In**. On success, you are redirected to `/dashboard/home`.
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+    <Note>
+      Session data is stored in `localStorage`. Closing and reopening the browser tab will keep you signed in. To sign out, clear your session from the profile menu.
+    </Note>
+  </Step>
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+  <Step title="Navigate to your modules">
+    The sidebar on the left lists every module your roles permit. Modules you do not have access to are not shown.
 
-### Step 3: Go live
+    Common entries you may see under **Módulos de Negocio**:
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+    - **Administración** — requires the `administracion` or `admin` role
+    - **Ejecutivo de Negocio** — requires the `negocio` or `admin` role
+    - **Contabilidad** — requires the `contabilidad` or `admin` role
+    - **Reportes** — requires the `reportes` or `admin` role
+    - **Ventas** — requires the `ventas` or `admin` role
+    - **Cobranza** — requires the `cobranza` or `admin` role
+    - **Recursos Humanos** — requires the `rrhh` or `admin` role
 
-## Next steps
+    Click any module name to open it.
 
-Now that you have your docs running, explore these key features:
+    <Tip>
+      If a module you expect to see is missing from your sidebar, ask your administrator to assign the corresponding role to your account.
+    </Tip>
+  </Step>
 
-<CardGroup cols={2}>
+  <Step title="Use module sub-navigation">
+    Several modules include sub-sections accessible from a navigation bar within the module view. For example:
 
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
+    - **Negocio** offers views for fund managers, clients, contracts, and payment reports.
+    - **Cobranza** offers **Carga Masiva**, **Genera Banco**, and **Conciliacion**.
+    - **Contabilidad** offers **Carga Movimiento de Banco**, **Genera Movimientos Total**, and **Reportes**.
+    - **Administración** offers views for fund validation, client reimbursements, contract termination, and configuration.
 
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
+    Sub-sections are also subject to permission checks. You will only see the sub-items your role grants access to.
+  </Step>
 
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
+  <Step title="Generate a report">
+    Open **Reportes** from the sidebar. The Reportes module aggregates data across other modules and lets you export results.
 
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
+    Select the report type and date range you need, then use the export control to download the output as a spreadsheet file.
 
-</CardGroup>
+    <Tip>
+      The `admin` role has access to **Reportes Generales** inside Administración for cross-module aggregated reports.
+    </Tip>
+  </Step>
+</Steps>
 
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>
+## Public credit application form
+
+Marbes exposes one route that does not require authentication:
+
+```
+/formulario-solicitud/:token
+```
+
+Share this URL (with a valid token) with a client to let them fill out a credit application without creating a Marbes account. The token is generated and distributed by your internal team.

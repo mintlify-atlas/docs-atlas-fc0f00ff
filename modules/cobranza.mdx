@@ -1,0 +1,91 @@
+---
+title: "Cobranza: upload, generate, and reconcile collections"
+description: "Upload payment collection files, generate bank output files, and run reconciliation to match processed transactions against bank records."
+---
+
+The Cobranza module handles the end-to-end collections processing pipeline. You upload payment data in bulk, generate the bank-formatted output files, and then run reconciliation to confirm that processed transactions match the bank's records. Each step is a discrete sub-section accessible from the module's navigation bar.
+
+<Note>
+  Access to this module requires the `cobranza` or `admin` role. The sub-sections visible in the navigation dropdown depend on the accessible views configured in your role: `cargar_cobranza` (Carga Masiva), `generaBanco_cobranza` (Genera Banco), and `conciliaBanco_cobranza` (Conciliacion).
+</Note>
+
+## Navigation
+
+The module displays a top navigation bar with a **Home** link and a **Carga** dropdown. Click the dropdown to access the three processing sub-sections: **Carga Masiva**, **Genera Banco**, and **Conciliacion**.
+
+---
+
+## Typical workflow
+
+<Steps>
+  <Step title="Upload payment data (Carga Masiva)">
+    Upload one or more Excel files containing the payment collection data for the current period. Select the exchange rate before confirming the upload.
+  </Step>
+  <Step title="Generate bank files (Genera Banco)">
+    Select the exchange rate and submit to generate the bank-formatted output file. The system produces a downloadable file ready for submission to the bank.
+  </Step>
+  <Step title="Run reconciliation (Conciliacion)">
+    After the bank processes the file, run reconciliation to match the bank's response against the system records and mark transactions as reconciled.
+  </Step>
+</Steps>
+
+---
+
+## Sub-sections
+
+### Home
+
+The Home view displays a search dashboard where you can look up client information by POS serial or SIM card number. Enter a search term and click **Buscar** to retrieve client details including commercial information, representative data, bank affiliation, contracts, charges, and service records.
+
+---
+
+### Carga Masiva — Bulk upload
+
+Navigate to **Carga → Carga Masiva** to upload payment collection files.
+
+**Steps:**
+
+1. **Select type** — choose **Venezuela** or **Plaza** from the type dropdown. The form fields update accordingly.
+2. **Select exchange rate** — for the Venezuela type, choose the applicable BCV rate from the **Tasa** dropdown. Each option shows the rate amount and its date.
+3. **Drop or select files** — drag Excel files (`.xlsx` or `.xls`) into the upload zone, or click the zone to open a file picker. Multiple files are accepted.
+   - Files are validated immediately after selection. A progress bar tracks the read operation.
+   - A status message confirms whether each file is valid or reports an error.
+   - Use the **Quitar** button to remove a file before confirming.
+4. **Confirm** — the **Confirmar** button activates only when a valid exchange rate is selected and at least one file has been successfully validated. Click it to upload.
+
+If the server returns validation errors, an error modal opens listing the problematic records. You can download the error list as an Excel file for correction.
+
+<Warning>
+  Only `.xlsx` and `.xls` files up to 10 MB are accepted. Files with no data rows are marked as invalid and cannot be submitted.
+</Warning>
+
+---
+
+### Genera Banco — Generate bank files
+
+Navigate to **Carga → Genera Banco** to produce the bank-formatted output file.
+
+**Steps:**
+
+1. **Select type** — choose **Venezuela** or **Plaza**.
+2. **Select exchange rate** — choose the applicable rate from the **Tasa** dropdown (Venezuela type).
+3. **Confirm** — click **Confirmar** to generate the file. A loading overlay appears while the server processes the request.
+
+On success, the system confirms the file was generated. If the server returns errors, an error modal opens with details.
+
+---
+
+### Conciliacion — Reconciliation
+
+Navigate to **Carga → Conciliacion** to run the reconciliation process.
+
+**Steps:**
+
+1. **Select type** — choose **Venezuela** or **Plaza**.
+2. **Confirm** — click **Confirmar** to trigger reconciliation. The button is always enabled for the Venezuela type once a type is selected.
+
+The system sends the reconciliation request to the backend. On success, you receive a confirmation message. Any errors are reported in an alert.
+
+<Tip>
+  Run reconciliation only after the bank has returned the response file for the period. Running it before the bank processes the file will produce incomplete results.
+</Tip>
